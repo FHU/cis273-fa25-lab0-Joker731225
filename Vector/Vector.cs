@@ -32,21 +32,19 @@ namespace Vector
 
         public Vector Subtract(Vector other) {
             Vector result = new Vector();
-            result.X = this.X + other.X;
-            result.Y = this.Y + other.Y;
+            result.X = this.X - other.X;
+            result.Y = this.Y - other.Y;
             return result;
         }
 
         public static Vector Subtract(Vector v1, Vector v2)
         {
-            return v1.Add(v2);
+            return v1.Subtract(v2);
         }
 
         public static Vector operator -(Vector v1, Vector v2)
         {
-            return v1.Add(v2);
-
-
+            return v1.Subtract(v2);
         }
         public double Dot(Vector other)
         {
@@ -67,6 +65,23 @@ namespace Vector
             return Math.Acos(dotProduct / magnitudes) * 180 / Math.PI;
         }
 
+        public override string ToString()
+        {
+            return $"<{X}, {Y}>";
+        }
+
+        public override bool Equals(object? obj)
+        {
+            if (!(obj is Vector))
+                return false;
+            Vector other = (Vector)obj;
+            return this.X == other.X && this.Y == other.Y;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(X, Y);
+        }
 }
 
 }

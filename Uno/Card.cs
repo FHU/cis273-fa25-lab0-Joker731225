@@ -26,7 +26,27 @@ namespace Uno
 
         public static bool PlaysOn(Card card1, Card card2)
         {
-            return true;
+            // Wild and WildDraw4 can play on anything
+            if (card1.Type == CardType.Wild || card1.Type == CardType.WildDraw4)
+                return true;
+
+            // Anything can play on Wild or WildDraw4
+            if (card2.Type == CardType.Wild || card2.Type == CardType.WildDraw4)
+                return true;
+
+            // If colors match
+            if (card1.Color == card2.Color)
+                return true;
+
+            // If both are numbers and numbers match
+            if (card1.Type == CardType.Number && card2.Type == CardType.Number && card1.Number == card2.Number)
+                return true;
+
+            // If types match (Skip, Reverse, Draw2)
+            if (card1.Type == card2.Type && card1.Type != CardType.Number)
+                return true;
+
+            return false;
         }
 
         public override string ToString()
@@ -37,11 +57,11 @@ namespace Uno
                 case CardType.Number:
                     return $"{this.Color} {this.Number}";
                 case CardType.Skip:
-//                    return $"{this.Color} {this.Type}";
+                    return $"{this.Color} {this.Type}";
                 case CardType.Reverse:
-//                    return $"{this.Color} {this.Type}";
+                    return $"{this.Color} {this.Type}";
                 case CardType.Draw2:
-//                    return $"{this.Color} {this.Type}";
+                    return $"{this.Color} {this.Type}";
                 case CardType.Wild:
                     return $"Wild";
                 case CardType.WildDraw4:

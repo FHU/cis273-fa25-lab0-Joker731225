@@ -13,24 +13,35 @@ namespace MergeArrays
 
         public static int[] MergeSortedArrays(int[] array1, int[] array2)
         {
-            // Check if both arrays are sorted
-///            if (!IsSorted(array1) || !IsSorted(array2))
- //           {
-                //do a complete sort
- //               int[] result new int[array1.Length + array2.Length];
- //               foreach (int i= 0; i < array1.Length; i++)
- //               {
- //                   result[i] = array1[i];
-//                }
-//
-//                foreach (int i= 0; i < array2.Length; i++)
-//                {
-//                    result[array1.Length + i] = array2[i];
-//                }
+            int[] result = new int[array1.Length + array2.Length];
+            int i = 0, j = 0, k = 0;
 
-///              Array.Sort(result);
-//            };
-            return MergeSortedArrays(array1, array2);
+            // Merge the two sorted arrays
+            while (i < array1.Length && j < array2.Length)
+            {
+                if (array1[i] <= array2[j])
+                {
+                    result[k++] = array1[i++];
+                }
+                else
+                {
+                    result[k++] = array2[j++];
+                }
+            }
+
+            // Copy remaining elements from array1
+            while (i < array1.Length)
+            {
+                result[k++] = array1[i++];
+            }
+
+            // Copy remaining elements from array2
+            while (j < array2.Length)
+            {
+                result[k++] = array2[j++];
+            }
+
+            return result;
         }
 
         private static bool IsSorted(int[] array)
